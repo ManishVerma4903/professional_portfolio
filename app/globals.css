@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --element-color: #FF1B6A;
+  --text-color:#414141;
+ --bar-color: #2f2f2f;
+ --card-bg:#171717;
+ --card-text:#747474;
+
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Orbitron', Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+.bat{
+  width: 1px;
+  height: 1px;
+  background: white;
+  position: relative;
+  left: -128px;
+  top: -128px;
+  -webkit-animation: 0.4s bat steps(1) infinite;
+  animation: 0.4s bat steps(1) infinite;
+}
