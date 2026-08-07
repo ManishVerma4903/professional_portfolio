@@ -3,11 +3,12 @@ import Flower from "@/ui/components/Flower";
 import { ArrowUp } from "lucide-react";
 import SocialIcon from "../SocialIcon";
 import AnimatedHeading from "./AnimatedHeading";
+
 function Footer() {
   return (
     <div className="pt-10">
       <div className="flex items-center justify-between">
-        <div className="flex ">
+        <div className="flex">
           <h1 className="text-2xl font-bold">Manish Verma</h1>
           <div className="pt-1">
             <Flower size={10} scaleUp={true} />
@@ -15,7 +16,7 @@ function Footer() {
         </div>
 
         <div
-          className=" cursor-pointer bg-white/10 rounded-full p-2 border border-white/10"
+          className="cursor-pointer bg-white/10 rounded-full p-2 border border-white/10 hover:bg-white/20 transition-all"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
           <ArrowUp size={16} />
