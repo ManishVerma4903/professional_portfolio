@@ -11,6 +11,7 @@ import AboutSection from "@/ui/AboutSection";
 import ContactSection from "@/ui/ContactSection";
 import SocialIcon from "@/ui/SocialIcon";
 import Footer from "@/ui/components/Footer";
+import VisitorCounter from "@/ui/components/VisitorCounter";
 
 function page() {
   useEffect(() => {
@@ -55,6 +56,7 @@ function page() {
       <LeftNav />
       <div className="hidden md:block">
         <SocialIcon isLeft={true} isAbsolute={true} />
+        <VisitorCounter isFixed={true} />
       </div>
       <section id="home">
         <HersoSection />
