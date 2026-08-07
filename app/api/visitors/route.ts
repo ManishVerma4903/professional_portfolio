@@ -1,58 +1,42 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
 
-const dataDir = path.join(process.cwd(), "data");
-const filePath = path.join(dataDir, "visitors.json");
+export const dynamic = "force-dynamic";
 
-// Helper to ensure data directory and file exist
-function getVisitorCount(): number {
-  try {
-    if (!fs.existsSync(dataDir)) {
-      fs.mkdirSync(dataDir, { recursive: true });
-    }
-    if (!fs.existsSync(filePath)) {
-      fs.writeFileSync(filePath, JSON.stringify({ totalVisits: 0 }, null, 2), "utf-8");
-      return 0;
-    }
-    const data = fs.readFileSync(filePath, "utf-8");
-    const parsed = JSON.parse(data);
-    return typeof parsed.totalVisits === "number" ? parsed.totalVisits : 0;
-  } catch (error) {
-    console.error("Error reading visitor data:", error);
-    return 0;
-  }
-}
-
-function updateVisitorCount(newCount: number): boolean {
-  try {
-    if (!fs.existsSync(dataDir)) {
-      fs.mkdirSync(dataDir, { recursive: true });
-    }
-    fs.writeFileSync(filePath, JSON.stringify({ totalVisits: newCount }, null, 2), "utf-8");
-    return true;
-  } catch (error) {
-    console.error("Error updating visitor data:", error);
-    return false;
-  }
-}
+const COUNTER_NAMESPACE = "manishverma_portfolio";
+const COUNTER_NAME = "visits";
+const BASE_URL = `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_NAME}`;
 
 export async function GET() {
-  const count = getVisitorCount();
-  return NextResponse.json({ totalVisits: count });
+  try {
+    const res = await fetch(`${BASE_URL}/`, { cache: "no-store" });
+    if (!res.ok) {
+      if (res.status === 400) {
+        return NextResponse.json({ totalVisits: 0 });
+      }
+      throw new Error(`Counter API returned status ${res.status}`);
+    }
+    const data = await res.json();
+    return NextResponse.json({ totalVisits: data.count ?? 0 });
+  } catch (error) {
+    console.error("Error fetching visitor count:", error);
+    return NextResponse.json({ totalVisits: 0 });
+  }
 }
 
 export async function POST() {
-  const currentCount = getVisitorCount();
-  const newCount = currentCount + 1;
-  const success = updateVisitorCount(newCount);
-
-  if (!success) {
+  try {
+    const res = await fetch(`${BASE_URL}/up/`, { cache: "no-store" });
+    if (!res.ok) {
+      throw new Error(`Counter API up returned status ${res.status}`);
+    }
+    const data = await res.json();
+    return NextResponse.json({ totalVisits: data.count ?? 0 });
+  } catch (error) {
+    console.error("Error incrementing visitor count:", error);
     return NextResponse.json(
-      { error: "Failed to update visitor count", totalVisits: currentCount },
+      { error: "Failed to update visitor count", totalVisits: 0 },
       { status: 500 }
     );
   }
-
-  return NextResponse.json({ totalVisits: newCount });
 }
+
